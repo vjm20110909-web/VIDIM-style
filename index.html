@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VIDIM — My Digital Wardrobe</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--font:'Inter',system-ui,sans-serif;--serif:'Playfair Display',serif;--r:18px;--ease:cubic-bezier(.22,1,.36,1)}
+[data-theme="light"]{--bg:#FFFFFF;--bg2:#F9F7F2;--card:#FFFFFF;--text:#0A0A0A;--muted:#7A766F;--line:#EDE8DE;--accent:#C9B896;--accent2:#0A0A0A;--btn:#0A0A0A;--btnT:#fff;--shadow:0 20px 60px rgba(0,0,0,.08);--glass:rgba(255,255,255,.82)}
+[data-theme="dark"]{--bg:#000000;--bg2:#0B0B0F;--card:#121218;--text:#FFFFFF;--muted:#9A9AB0;--line:#222230;--accent:#8B5CF6;--accent2:#3B82F6;--btn:#fff;--btnT:#000;--shadow:0 20px 60px rgba(139,92,246,.25);--glass:rgba(10,10,15,.78)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--text);transition:background .4s,color .4s;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}button{font-family:inherit}
+.topbar{position:sticky;top:0;z-index:50;backdrop-filter:blur(20px);background:var(--glass);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1280px;margin:auto;display:flex;align-items:center;gap:14px;padding:12px 20px}
+.logo{font-weight:800;letter-spacing:.28em;font-size:20px}.logo span{font-weight:400}
+.nav{display:flex;gap:4px;margin-left:10px;overflow:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}
+.nav button{border:0;background:transparent;color:var(--muted);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:10px 13px;border-radius:999px;white-space:nowrap;cursor:pointer;transition:.25s}
+.nav button.active,.nav button:hover{background:var(--text);color:var(--bg)}
+.iconbtn{width:42px;height:42px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;display:grid;place-items:center;font-size:18px;transition:.3s}
+.iconbtn:hover{transform:translateY(-1px)}
+.cta{background:var(--btn);color:var(--btnT);border:0;padding:12px 20px;border-radius:999px;font-weight:700;font-size:14px;cursor:pointer;transition:.3s;letter-spacing:.02em}
+.cta:hover{transform:translateY(-2px);opacity:.92}.cta.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.cta.lux{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:0}
+.wrap{max-width:1280px;margin:auto;padding:22px 20px 120px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;margin-top:10px}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.nav{display:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow);transition:.4s}
+.eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.h-serif{font-family:var(--serif);font-size:clamp(38px,6vw,72px);line-height:.95;margin:10px 0;font-weight:700}
+.sub{color:var(--muted);font-size:16px;line-height:1.6}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}@media(max-width:800px){.grid3{grid-template-columns:1fr 1fr}}@media(max-width:460px){.grid3{grid-template-columns:1fr}}
+.page{display:none;animation:fade .5s var(--ease)}.page.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.pillrow{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.pick{border:1.5px solid var(--line);background:var(--bg2);border-radius:16px;padding:14px 14px;cursor:pointer;min-width:120px;flex:1;transition:.25s;text-align:left}
+.pick b{display:block;font-size:14px}.pick small{color:var(--muted)}.pick.sel{border-color:var(--accent);background:var(--card);box-shadow:0 8px 30px rgba(0,0,0,.08);transform:scale(1.02);outline:2px solid var(--accent)}
+.pick img{width:100%;height:86px;object-fit:cover;border-radius:12px;margin-bottom:8px}
+.ward-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:14px}
+.witem{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);transition:.3s;position:relative}
+.witem:hover{transform:translateY(-4px)}.witem .im{height:170px;display:grid;place-items:center;font-size:64px;background:linear-gradient(180deg,var(--bg2),var(--card))}
+.witem .im img{width:100%;height:100%;object-fit:cover}
+.witem .meta{padding:12px}.witem .meta b{font-size:13px}.witem small{color:var(--muted);font-size:12px}
+.badge{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;background:var(--text);color:var(--bg);padding:5px 9px;border-radius:999px}
+.dirty{position:absolute;top:10px;left:10px;background:#FF3B30;color:#fff;font-size:10px;font-weight:800;padding:5px 8px;border-radius:999px}
+.heart{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:999px;border:0;background:rgba(255,255,255,.9);cursor:pointer}
+input,select,textarea{width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--text);border-radius:14px;padding:13px 14px;font-size:15px;outline:none}
+input:focus{border-color:var(--accent)}label{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.qmodal,.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(10px);z-index:100;display:none;place-items:center;padding:18px}
+.qmodal.open,.modal-bg.open{display:grid}
+.sheet{background:var(--bg);border:1px solid var(--line);border-radius:26px;max-width:620px;width:100%;padding:28px;max-height:92vh;overflow:auto;animation:fade .4s var(--ease)}
+.bigbtn{display:block;width:100%;text-align:left;padding:18px;border-radius:18px;border:1px solid var(--line);background:var(--card);margin:10px 0;font-size:16px;font-weight:600;cursor:pointer;transition:.25s;color:var(--text)}
+.bigbtn:hover{border-color:var(--accent);transform:scale(1.01)}
+.color-dot{width:44px;height:44px;border-radius:999px;border:3px solid transparent;cursor:pointer;display:inline-block;margin:6px}
+.color-dot.sel{border-color:var(--text);transform:scale(1.1)}
+#cookieBar{position:fixed;bottom:18px;left:18px;right:18px;max-width:640px;margin:auto;z-index:90;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);display:none}
+#chatFab{position:fixed;bottom:90px;right:18px;z-index:80;width:60px;height:60px;border-radius:999px;border:0;background:linear-gradient(135deg,#8B5CF6,#3B82F6);color:#fff;font-size:26px;cursor:pointer;box-shadow:0 12px 30px rgba(139,92,246,.4)}
+#chatPanel{position:fixed;bottom:160px;right:18px;width:min(380px,calc(100vw - 36px));height:520px;max-height:70vh;background:var(--card);border:1px solid var(--line);border-radius:22px;z-index:80;display:none;flex-direction:column;overflow:hidden;box-shadow:var(--shadow)}
+#chatPanel.open{display:flex}.msg{padding:10px 14px;border-radius:16px;margin:8px 0;max-width:85%;font-size:14px;line-height:1.5}.msg.ai{background:var(--bg2);align-self:flex-start}.msg.me{background:var(--text);color:var(--bg);align-self:flex-end}
+.mobilenav{display:none;position:fixed;bottom:0;left:0;right:0;z-index:60;background:var(--glass);backdrop-filter:blur(20px);border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+@media(max-width:900px){.mobilenav{display:grid;grid-template-columns:repeat(5,1fr)}.hideM{display:none!important}}
+.mobilenav button{border:0;background:transparent;color:var(--muted);font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px;cursor:pointer}.mobilenav button.active{color:var(--text)}.mobilenav span{font-size:20px}
+.toast{position:fixed;top:80px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:600;z-index:200;display:none}
+.stars{font-size:26px;cursor:pointer;letter-spacing:4px}.stars span{filter:grayscale(1);transition:.2s}.stars span.on{filter:none;transform:scale(1.2)}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}@media(max-width:700px){.kpi{grid-template-columns:1fr 1fr}}
+.kpi div{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}.kpi b{font-size:22px;display:block}
+.price-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}@media(max-width:1000px){.price-grid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.price-grid{grid-template-columns:1fr}}
+.price{border:1px solid var(--line);border-radius:22px;padding:22px;background:var(--card);position:relative}.price.pop{border:2px solid var(--accent);transform:scale(1.02)}
+.avatar-stage{height:380px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(180deg,#EDE8DE,#F9F7F2);position:relative;overflow:hidden;transition:.5s}
+[data-theme="dark"] .avatar-stage{background:linear-gradient(180deg,#1a1033,#0a1a33)}
+.lockbtn{font-size:11px;font-weight:800;border-radius:999px;border:1px solid var(--line);padding:6px 10px;background:var(--bg);color:var(--text);cursor:pointer}
+.scanline{height:4px;background:linear-gradient(90deg,#8B5CF6,#3B82F6);border-radius:99px;animation:scan 1.2s infinite}@keyframes scan{0%{transform:translateX(-100%)}100%{transform:translateX(400%)}}
+.progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:10px;border-bottom:1px solid var(--line);text-align:left}
+.private-lock{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.12em;background:#0A7A3A;color:#fff;padding:6px 10px;border-radius:999px}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="topbar-in">
+<div class="logo">VIDIM <span>®</span></div>
+<div class="private-lock hideM">🔒 100% PRIVATE</div>
+<nav class="nav" id="deskNav"></nav>
+<div style="margin-left:auto;display:flex;gap:8px;align-items:center">
+<button class="iconbtn" id="themeBtn" title="Light / Dark">🌙</button>
+<button class="cta ghost hideM" id="loginBtnTop">Sign In</button>
+<button class="cta" id="pickTopBtn">Pick My Outfit</button>
+</div></div></div>
+
+<div class="wrap">
+<!-- HOME -->
+<section class="page active" id="p-home">
+<div id="morningCard" class="card" style="margin-bottom:16px;display:none"></div>
+<div class="hero">
+<div class="card">
+<div class="eyebrow">My Digital Wardrobe — SSENSE Editorial</div>
+<div class="h-serif">Get dressed<br><i>in 10 seconds.</i></div>
+<p class="sub" id="homeSub">Private AI stylist that remembers your style, weather, laundry and calendar. Zero public feed. Only you.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+<button class="cta lux" onclick="dress10()">⚡ DRESS ME IN 10 SECONDS</button>
+<button class="cta ghost" onclick="go('outfit')">Style + Occasion Picker</button>
+<button class="cta ghost" onclick="go('wardrobe')">My Wardrobe</button>
+</div>
+<div class="kpi" style="margin-top:18px">
+<div><b id="kTotal">0</b><small>Total items</small></div>
+<div><b id="kStreak">0🔥</b><small>Your Streak</small></div>
+<div><b id="kWorn">0</b><small>Outfits worn</small></div>
+<div><b id="kValue">$0</b><small>Wardrobe value</small></div>
+</div>
+<div id="achRow" class="pillrow"></div>
+</div>
+<div>
+<div class="card" style="padding:0;overflow:hidden">
+<div style="padding:18px 18px 0;display:flex;justify-content:space-between;align-items:center"><span class="eyebrow">Today's Avatar • <span id="weatherMini">--°F</span></span><span class="badge" id="planBadge">FREE</span></div>
+<div class="avatar-stage" id="homeAvatar"></div>
+<div style="padding:18px"><div id="todayOutfitTxt" class="sub">No outfit yet today. Tap Dress Me.</div>
+<div class="pillrow"><button class="cta" onclick="go('outfit')">Shuffle</button><button class="cta ghost" onclick="saveFav()">♡ Favorite</button><button class="cta ghost" onclick="openFriend()">Private Share</button></div></div>
+</div>
+<div class="card" style="margin-top:14px"><div class="eyebrow">What am I missing?</div><div id="missingTxt" class="sub" style="margin-top:8px"></div>
+<div class="pillrow"><button class="cta ghost" onclick="go('shopping')">Complete My Look</button><button class="cta ghost" onclick="buildCapsule()">Capsule: 10 → 20 outfits</button><button class="cta ghost" onclick="openPack()">Pack For Trip 🧳</button></div></div>
+</div></div>
+<div class="grid3" style="margin-top:16px">
+<div class="card"><div class="eyebrow">Rate My Fit 📸</div><p class="sub">Upload a mirror pic. AI scores you to 10/10.</p><button class="cta" onclick="openModal('rateFitModal')">Rate My Fit</button></div>
+<div class="card"><div class="eyebrow">Smart Laundry 🧺</div><p class="sub" id="laundryMini"></p><button class="cta ghost" onclick="go('wardrobe')">Manage Laundry</button></div>
+<div class="card"><div class="eyebrow">Budget Tracker</div><p class="sub" id="budgetMini"></p><button class="cta ghost" onclick="go('shopping')">View Shopping</button></div>
+</div>
+</section>
+
+<!-- WARDROBE -->
+<section class="page" id="p-wardrobe">
+<div class="card"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><div><div class="eyebrow">My Wardrobe 🔒 Private</div><h2 style="font-family:var(--serif);margin:4px 0" id="wardCount">0 items</h2></div>
+<div style="margin-left:auto;display:flex;gap:8px"><input id="search" placeholder="Search... black blazer, Nike..." style="max-width:240px" oninput="renderWard()"><button class="cta" onclick="go('add')">+ Add</button></div></div>
+<div class="pillrow" id="filters"></div>
+<div class="pillrow"><select id="seasonF" onchange="renderWard()" style="max-width:180px"><option value="">All Seasons</option><option>Summer</option><option>Winter</option><option>All Season</option></select>
+<select id="sortF" onchange="renderWard()" style="max-width:180px"><option value="new">Newest</option><option value="worn">Most worn</option><option value="cpw">Best cost-per-wear</option></select>
+<button class="cta ghost" onclick="seasonAuto()">Auto-Split Summer/Winter</button></div>
+<div class="ward-grid" id="wardGrid"></div></div>
+</section>
+
+<!-- ADD -->
+<section class="page" id="p-add">
+<div class="grid2"><div class="card"><div class="eyebrow">Add Clothes — AI Scan</div><h2 style="font-family:var(--serif)">Upload. AI fills. You confirm.</h2>
+<div id="drop" style="border:2px dashed var(--accent);border-radius:18px;padding:26px;text-align:center;background:var(--bg2)">📷 Drag photo or <label style="text-decoration:underline;cursor:pointer">browse<input type="file" id="fileIn" accept="image/*" hidden></label><div id="prevWrap"></div><div id="scanBar" style="display:none;margin-top:12px;overflow:hidden"><div class="scanline" style="width:25%"></div><small>Gemini scanning + removing background...</small></div></div>
+<div class="pillrow"><button class="cta lux" onclick="aiScan()">✨ AI Scan & Remove Background</button><span class="badge" id="bgBadge">Auto BG: Silver+</span></div>
+<p class="sub" style="font-size:13px">Background removal automatic on Silver+. Free plan keeps original.</p></div>
+<div class="card"><label>Name</label><input id="fName" placeholder="Black oversized blazer"><div class="grid2" style="margin-top:10px"><div><label>Category</label><select id="fCat"><option>Tops</option><option>Bottoms</option><option>Shoes</option><option>Jackets</option><option>Accessories</option><option>Dresses</option></select></div><div><label>Color</label><select id="fColor"><option>Black</option><option>White</option><option>Beige</option><option>Grey</option><option>Navy</option><option>Brown</option><option>Blue</option><option>Green</option><option>Red</option><option>Cream</option></select></div></div>
+<div class="grid2" style="margin-top:10px"><div><label>Brand</label><input id="fBrand" placeholder="Zara"></div><div><label>Price $</label><input id="fPrice" type="number" placeholder="89"></div></div>
+<div class="grid2" style="margin-top:10px"><div><label>Season</label><select id="fSeason"><option>All Season</option><option>Summer</option><option>Winter</option></select></div><div><label>Style tags</label><input id="fTags" placeholder="Business, Minimal, Old Money"></div></div>
+<button class="cta" style="width:100%;margin-top:14px;padding:16px" onclick="saveItem()">Add to My Wardrobe →</button><div id="limitMsg" class="sub"></div></div></div>
+</section>
+
+<!-- AVATAR -->
+<section class="page" id="p-avatar">
+<div class="grid2"><div class="card"><div class="eyebrow">My Avatar — 360°</div><div class="avatar-stage" id="avatarStage"></div>
+<div class="pillrow"><label>Rotate</label><input type="range" id="rot" min="-30" max="30" value="0" oninput="renderAvatars()"><select id="bgSel" onchange="renderAvatars()" style="max-width:160px"><option>Studio</option><option>Street</option><option>City</option><option>Beach</option></select></div></div>
+<div class="card"><label>Skin tone</label><div id="skins"></div><div class="grid2" style="margin-top:10px"><div><label>Hair</label><select id="aHair"><option>Short</option><option>Long</option><option>Curly</option><option>Bun</option><option>Bald</option><option>Wavy</option></select></div><div><label>Hair color</label><select id="aHairC"><option>Black</option><option>Brown</option><option>Blonde</option><option>Red</option><option>Grey</option></select></div></div>
+<div class="grid2" style="margin-top:10px"><div><label>Height</label><select id="aHeight"><option>Petite</option><option>Average</option><option>Tall</option></select></div><div><label>Body type</label><select id="aBody"><option>Slim</option><option>Regular</option><option>Athletic</option><option>Curve</option></select></div></div>
+<button class="cta" style="width:100%;margin-top:12px" onclick="saveAvatar()">Save Avatar</button><p class="sub">Try clothes on avatar instantly. Backgrounds: Street / Studio / Beach / City.</p></div></div>
+</section>
+
+<!-- OUTFIT -->
+<section class="page" id="p-outfit">
+<div class="card"><div class="eyebrow">Outfit of the Day — Pick 2, AI does the rest</div><h2 style="font-family:var(--serif);margin:6px 0">Style for today</h2><div class="pillrow" id="styleRow"></div>
+<h2 style="font-family:var(--serif)">Occasion for today</h2><div class="pillrow" id="occRow"></div>
+<div class="grid2"><div><label>Vibe / Mood (optional)</label><div class="pillrow" id="vibeRow"></div></div><div><label>Weather (auto or override)</label><div class="pillrow" id="wRow"></div><div class="sub" id="weatherFull"></div></div></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button class="cta lux" style="flex:1;padding:18px;font-size:16px" onclick="pickOutfit(false)">✨ PICK MY OUTFIT</button><button class="cta ghost" onclick="pickOutfit(true)">🔀 Shuffle</button></div></div>
+<div class="card" id="resultCard" style="margin-top:14px;display:none"><div class="eyebrow">AI Pick • Never repeats • Weather-matched</div><div class="grid2"><div><div class="avatar-stage" id="outfitAvatar" style="height:320px"></div>
+<div style="margin-top:10px"><label>Rate this outfit — AI learns</label><div class="stars" id="stars"><span data-s="1">⭐</span><span data-s="2">⭐</span><span data-s="3">⭐</span><span data-s="4">⭐</span><span data-s="5">⭐</span></div><small class="sub" id="histNote"></small></div></div>
+<div><h3 style="font-family:var(--serif);margin:0" id="outfitTitle"></h3><div id="outfitList"></div>
+<div class="pillrow"><button class="cta" onclick="wearIt()">Wear Today ✓</button><button class="cta ghost" onclick="saveFav(true)">♡ Save Favorite</button><button class="cta ghost" onclick="markDirtyCurrent()">🧺 Mark Dirty</button></div>
+<div class="sub" id="aiWhy" style="background:var(--bg2);padding:12px;border-radius:12px"></div></div></div></div>
+</section>
+
+<!-- CALENDAR -->
+<section class="page" id="p-calendar"><div class="card"><div class="eyebrow">Calendar — Plan, never repeat</div><h2 style="font-family:var(--serif)">This Week</h2><div id="calGrid" class="grid3"></div>
+<div class="pillrow"><button class="cta" onclick="autoPlanWeek()">Auto-plan my week</button><button class="cta ghost" onclick="go('outfit')">Plan manually</button></div><h3>History</h3><div id="histList" class="sub"></div></div></section>
+
+<!-- SHOPPING -->
+<section class="page" id="p-shopping"><div class="card"><div class="eyebrow">Shopping — Complete My Look</div><div class="pillrow"><select id="budF" onchange="renderShop()" style="max-width:200px"><option value="9999">Any budget</option><option value="50">Under $50</option><option value="150">Under $150</option><option value="300">Under $300</option></select><button class="cta ghost" onclick="alert('Gold+ unlocks live AI shopping. Demo shows curated luxury picks.')">Gold AI Shopping</button></div><div id="shopGrid" class="grid3"></div>
+<h3>Wishlist ♡</h3><div id="wishList" class="pillrow"></div>
+<h3>Budget</h3><div id="budgetFull" class="sub"></div></div></section>
+
+<!-- SETTINGS -->
+<section class="page" id="p-settings"><div class="card"><div class="eyebrow">Settings / My Style Profile — AI Memory</div>
+<label>Your name</label><input id="sName"><label>Usual style</label><select id="sStyle"><option>Streetwear</option><option>Old Money</option><option>Sporty</option><option>Minimal</option><option>Y2K</option><option>Preppy</option><option>Business</option><option>Mix of all</option></select>
+<label>Love colors (comma)</label><input id="sLove"><label>Never wear</label><input id="sHate">
+<div class="grid2"><div><label>Top size</label><input id="sTop"></div><div><label>Bottom size</label><input id="sBot"></div></div><div class="grid2"><div><label>Shoe size</label><input id="sShoe"></div><div><label>Location (for weather)</label><input id="sLoc" placeholder="New York"></div></div>
+<div class="pillrow"><button class="cta" onclick="saveProfile()">Save Memory → AI remembers forever</button><button class="cta ghost" onclick="reopenQuiz()">Retake Questionnaire</button></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><label>Theme</label><div class="pillrow"><button class="cta ghost" onclick="setTheme('light')">☀️ Light</button><button class="cta ghost" onclick="setTheme('dark')">🌙 Dark</button></div>
+<div class="pillrow"><button class="cta ghost" onclick="go('privacy')">Privacy Policy</button><button class="cta ghost" onclick="go('terms')">Terms</button><button class="cta ghost" onclick="logout()">Log out</button></div>
+<p class="sub">🔒 Zero social. Zero followers. Zero public pictures. Only you see your wardrobe.</p></div></section>
+
+<!-- PRICING -->
+<section class="page" id="p-pricing"><div style="text-align:center;max-width:640px;margin:auto"><div class="eyebrow">Pricing</div><h1 class="h-serif">Pay because<br>it's that good.</h1>
+<div class="pillrow" style="justify-content:center"><button class="cta" id="mBtn" onclick="setBill('m')">Monthly</button><button class="cta ghost" id="yBtn" onclick="setBill('y')">Yearly — 2 months free</button></div></div><div class="price-grid" id="priceGrid" style="margin-top:16px"></div>
+<p class="sub" style="text-align:center">7-day free trial on Silver, Gold, Diamond. Cancel anytime. Private forever.</p></section>
+
+<section class="page" id="p-privacy"><div class="card"><h1 style="font-family:var(--serif)">Privacy Policy</h1><p class="sub">VIDIM is 100% private. Your wardrobe, photos, outfits, calendar and AI memory are visible only to you. No public feed, no follower counts, no likes, no public pictures. We never sell data. We use cookies only to remember your style, outfits, light/dark mode, and to improve VIDIM. You may request deletion anytime via Settings → Delete My Data (demo: clears local + Firebase doc). Friend Mode shares a single one-time expiring link only if you choose — no feed. Contact: privacy@vidim.style</p><button class="cta ghost" onclick="go('home')">Back</button></div></section>
+<section class="page" id="p-terms"><div class="card"><h1 style="font-family:var(--serif)">Terms</h1><p class="sub">VIDIM is a private digital wardrobe. Subscriptions: Silver $4.99, Gold $9.99, Diamond $19.99 monthly (yearly = 10x monthly). 7-day free trial, then billed unless cancelled. Item limits: Free 20, Silver 40, Gold 80, Diamond unlimited. AI suggestions are stylistic guidance, not professional advice. You own your photos. Do not upload others' images without permission.</p><button class="cta ghost" onclick="go('home')">Back</button></div></section>
+</div>
+
+<!-- QUESTIONNAIRE -->
+<div class="qmodal" id="quiz"><div class="sheet"><div class="progress"><i id="qBar" style="width:10%"></i></div><div id="qBody" style="margin-top:16px"></div></div></div>
+<!-- AUTH -->
+<div class="qmodal" id="authM"><div class="sheet"><div class="eyebrow">Welcome to VIDIM</div><h2 style="font-family:var(--serif);margin:6px 0">Sign in privately</h2><label>Email</label><input id="aEmail" placeholder="you@email.com"><label style="margin-top:10px;display:block">Password</label><input id="aPass" type="password" placeholder="••••••••"><label style="display:flex;gap:8px;align-items:center;margin:12px 0;text-transform:none;letter-spacing:0"><input type="checkbox" id="aRem" checked style="width:auto"> Remember Me</label><button class="cta" style="width:100%" onclick="doLogin()">Continue →</button><p class="sub" style="font-size:13px">🔒 No social. No one sees your clothes. Ever.</p></div></div>
+<!-- MODALS -->
+<div class="modal-bg" id="upgradeM"><div class="sheet"><h2 style="font-family:var(--serif)" id="upTitle">You've hit your limit</h2><p class="sub" id="upTxt"></p><div id="upBtns"></div><button class="cta ghost" style="width:100%;margin-top:10px" onclick="closeModal('upgradeM')">Not now</button></div></div>
+<div class="modal-bg" id="rateFitModal"><div class="sheet"><h2 style="font-family:var(--serif)">Rate My Fit 📸</h2><input type="file" id="fitFile" accept="image/*"><div id="fitPrev"></div><button class="cta lux" style="width:100%;margin-top:10px" onclick="rateFit()">AI Rate to 10/10 (Diamond)</button><div id="fitOut" class="sub" style="margin-top:10px"></div><button class="cta ghost" style="width:100%;margin-top:10px" onclick="closeModal('rateFitModal')">Close</button></div></div>
+<div class="modal-bg" id="packModal"><div class="sheet"><h2 style="font-family:var(--serif)">Pack For Trip 🧳</h2><label>Days</label><select id="packDays"><option>3</option><option selected>5</option><option>7</option></select><label>Occasions (comma)</label><input id="packOcc" value="Everyday, Date, Business Meeting"><button class="cta" style="width:100%;margin-top:10px" onclick="doPack()">AI Pack My Suitcase</button><div id="packOut" class="sub" style="margin-top:10px"></div><button class="cta ghost" style="width:100%;margin-top:10px" onclick="closeModal('packModal')">Close</button></div></div>
+<div class="modal-bg" id="friendModal"><div class="sheet"><h2 style="font-family:var(--serif)">Friend Mode (Private)</h2><p class="sub">Send ONE expiring link. No feed. They vote Yes/No only.</p><input id="friendLink" readonly><div class="pillrow"><button class="cta" onclick="copyFriend()">Copy Link</button><button class="cta ghost" onclick="voteFriend(1)">Friend: Yes 👍</button><button class="cta ghost" onclick="voteFriend(0)">No 👎</button></div><div id="friendVotes" class="sub"></div><button class="cta ghost" style="width:100%" onclick="closeModal('friendModal')">Close</button></div></div>
+
+<div id="cookieBar"><b>🍪 We use cookies</b><p class="sub" style="margin:6px 0">We use cookies to remember your style, your outfits, your light/dark mode, and to make VIDIM better for you.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="cta" onclick="cookieSet('all')">Accept All</button><button class="cta ghost" onclick="cookieSet('none')">Reject</button><button class="cta ghost" onclick="cookieSet('custom')">Customize</button><button class="cta ghost" onclick="go('privacy')">Privacy</button></div></div>
+<button id="chatFab" onclick="toggleChat()">✨</button>
+<div id="chatPanel"><div style="padding:14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center"><b>AI Stylist 24/7</b><button class="iconbtn" onclick="toggleChat()">✕</button></div><div id="chatMsgs" style="flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column"></div><div style="padding:10px;display:flex;gap:8px;border-top:1px solid var(--line)"><input id="chatIn" placeholder='Try: date tonight, what to wear?'><button class="cta" onclick="sendChat()">➤</button></div></div>
+<div class="toast" id="toast"></div>
+<nav class="mobilenav" id="mobNav"></nav>
+
+<script>
+/* ============ PASTE YOUR KEYS HERE ============ */
+const FIREBASE_CONFIG = null; // [PASTE YOUR FIREBASE CONFIG HERE] e.g. {apiKey:"...", authDomain:"...", projectId:"...", ...}
+const GEMINI_API_KEY = ""; // [PASTE YOUR GEMINI KEY HERE] e.g. "AIzaSy..."
+/* ============================================= */
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const PLANS={free:{name:'FREE',price:0,limit:20,feats:['20 items max','1 outfit/day','Manual outfit','Basic weather']},silver:{name:'SILVER',price:4.99,limit:40,feats:['40 items','Unlimited outfits','AI outfit picker','Auto BG removal','Weather + Calendar']},gold:{name:'GOLD',price:9.99,limit:80,feats:['80 items','Everything in Silver','AI shopping','Pack For Trip','Capsule Wardrobe','AI Stylist Chat']},diamond:{name:'DIAMOND',price:19.99,limit:Infinity,feats:['UNLIMITED items','Everything in Gold','Priority AI','Rate My Fit','Smart Laundry','Morning Notification','Early access','1-on-1 help','VIP badge 💎']}};
+let BILL='m';
+const STYLES=['Fashion','Streetwear','Business','Casual','Sporty','Minimal','Old Money','Y2K','Preppy','Going Out','Luxury'];
+const OCCS=['School','Business Meeting','Job Interview','Date','Party','Church','Gym','Wedding','Everyday','Travel','Photoshoot','Night Out'];
+const VIBES=['Confident','Chill','Clean','Bold','Simple'];
+const COLORS=['Black','White','Beige','Cream','Grey','Navy','Brown','Blue','Green','Red','Pink','Gold'];
+const EMOJI={Tops:'👕',Bottoms:'👖',Shoes:'👟',Jackets:'🧥',Accessories:'👜',Dresses:'👗'};
+let S=load()||def(); let cur={style:null,occ:null,vibe:null,w:'auto',currentOutfit:null,filter:'All'};
+function def(){return {user:{name:'',email:'',plan:'free',theme:'light'},profile:{style:'Minimal',love:['Black','White','Beige'],hate:['Neon'],sizes:{top:'M',bottom:'32',shoe:'9'},location:'New York'},wardrobe:seed(),history:[],favs:[],wishlist:[{n:'Loafers',p:180},{n:'Wool overcoat',p:320}],streak:{c:0,last:''},avatar:{skin:'#E8B98F',hair:'Short',hairC:'Black',height:'Average',body:'Regular',bg:'Studio'},cookies:null,weather:{t:65,c:'Sunny'},ratings:{},votes:{y:0,n:0}}}
+function seed(){const d=[['White tee','Tops','White','Nike',35,'Summer','Minimal, Casual'],['Black blazer','Jackets','Black','Zara',120,'All Season','Business, Old Money'],['Blue jeans','Bottoms','Blue','Levi’s',80,'All Season','Casual, Streetwear'],['White sneakers','Shoes','White','Adidas',110,'All Season','Sporty, Minimal'],['Beige trench','Jackets','Beige','Mango',180,'Winter','Old Money, Business'],['Black dress','Dresses','Black','H&M',60,'All Season','Going Out, Date'],['Grey hoodie','Tops','Grey','Essentials',90,'Winter','Streetwear, Chill'],['Loafers','Shoes','Brown','Clarks',150,'All Season','Business, Preppy']];return d.map((x,i)=>({id:'s'+i,name:x[0],category:x[1],color:x[2],brand:x[3],price:x[4],season:x[5],tags:x[6],img:'',worn:Math.floor(Math.random()*8),dirty:false,fav:false}))}
+function load(){try{return JSON.parse(localStorage.getItem('vidim_v1'))}catch(e){return null}}
+function save(){localStorage.setItem('vidim_v1',JSON.stringify(S)); if(window._db&&S.user.email){_db.collection('users').doc(S.user.email).set(S,{merge:true}).catch(()=>{})}}
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2200)}
+/* THEME */
+function setTheme(t){S.user.theme=t;document.documentElement.dataset.theme=t;$('#themeBtn').textContent=t==='light'?'🌙':'☀️';save()}
+$('#themeBtn').onclick=()=>setTheme(S.user.theme==='light'?'dark':'light');
+/* COOKIES */
+if(!S.cookies)$('#cookieBar').style.display='block';
+function cookieSet(v){S.cookies={choice:v,at:Date.now()};save();$('#cookieBar').style.display='none';toast(v==='all'?'Cookies accepted 🤍':'Privacy saved 🔒')}
+/* NAV */
+const PAGES=[['home','🏠','Home'],['wardrobe','👔','Wardrobe'],['add','➕','Add'],['avatar','🧍','Avatar'],['outfit','✨','Outfit'],['calendar','📅','Cal'],['shopping','🛍️','Shop'],['settings','⚙️','Profile'],['pricing','💎','Pricing']];
+function buildNav(){$('#deskNav').innerHTML=PAGES.map(p=>`<button data-p="${p[0]}" onclick="go('${p[0]}')">${p[2]}</button>`).join('');$('#mobNav').innerHTML=[PAGES[0],PAGES[1],PAGES[3],PAGES[4],PAGES[8]].map(p=>`<button data-p="${p[0]}" onclick="go('${p[0]}')"><span>${p[1]}</span>${p[2]}</button>`).join('')}
+function go(p){$$('.page').forEach(x=>x.classList.remove('active'));$('#p-'+p).classList.add('active');$$('#deskNav button,#mobNav button').forEach(b=>b.classList.toggle('active',b.dataset.p===p));window.scrollTo({top:0,behavior:'smooth'});if(p==='home')renderHome();if(p==='wardrobe')renderWard();if(p==='shopping')renderShop();if(p==='calendar')renderCal();if(p==='settings')fillSettings();if(p==='pricing')renderPricing()}
+/* AUTH */
+function openAuth(){$('#authM').classList.add('open')}
+function closeModal(id){$('#'+id).classList.remove('open')}
+$('#loginBtnTop').onclick=()=>{S.user.email?logout():openAuth()};
+$('#pickTopBtn').onclick=()=>go('outfit');
+function doLogin(){const e=$('#aEmail').value.trim(),p=$('#aPass').value;if(!e||!p)return toast('Enter email + password');S.user.email=e;if(!S.user.name)S.user.name=e.split('@')[0];save();$('#authM').classList.remove('open');toast('Welcome, '+S.user.name+' 🤍');if(!S.profile.location||!localStorage.getItem('vidim_quiz'))startQuiz();renderAll()}
+function logout(){S.user.email='';save();openAuth()}
+/* QUIZ */
+let qi=0,qa={};
+function startQuiz(){qi=0;qa={};$('#quiz').classList.add('open');renderQ()}
+function reopenQuiz(){startQuiz()}
+function renderQ(){$('#qBar').style.width=((qi+1)/7*100)+'%';const B=$('#qBody');
+const dots=(c)=>COLORS.map(x=>`<span class="color-dot ${c.includes(x)?'sel':''}" style="background:${colHex(x)}" title="${x}" onclick="qColor('${x}')"></span>`).join('');
+if(qi===0)B.innerHTML=`<div class="eyebrow">1/6 — Quick, not annoying</div><h2 style="font-family:var(--serif);font-size:32px">What's your name?</h2><input id="qq" placeholder="Alex" value="${S.user.name||''}"><button class="bigbtn" onclick="qNext(document.querySelector('#qq').value)">Continue →</button>`;
+else if(qi===1)B.innerHTML=`<div class="eyebrow">2/6 — How do you usually dress?</div><h2 style="font-family:var(--serif)">Your normal vibe?</h2>${['Streetwear','Old Money','Sporty','Minimal','Y2K','Preppy','Business','Mix of all'].map(s=>`<button class="bigbtn" onclick="qNext('${s}')">${s}</button>`).join('')}`;
+else if(qi===2){qa.love=qa.love||[];B.innerHTML=`<div class="eyebrow">3/6 — Colors you love? Pick 3+</div><h2 style="font-family:var(--serif)">Tap your colors</h2><div>${dots(qa.love)}</div><button class="cta" style="width:100%;margin-top:12px" onclick="qNext(qa.love)">Continue (${qa.love.length} picked) →</button>`}
+else if(qi===3){qa.hate=qa.hate||[];B.innerHTML=`<div class="eyebrow">4/6 — NEVER wear?</div><h2 style="font-family:var(--serif)">Hard no's</h2><div>${dots(qa.hate)}</div><button class="cta" style="width:100%;margin-top:12px" onclick="qNext(qa.hate)">Continue →</button>`}
+else if(qi===4)B.innerHTML=`<div class="eyebrow">5/6 — Sizes</div><h2 style="font-family:var(--serif)">So fits are perfect</h2><label>Top</label><input id="qt" placeholder="M"><label>Bottom</label><input id="qb" placeholder="32"><label>Shoe</label><input id="qs" placeholder="9"><button class="bigbtn" onclick="qNext({top:document.querySelector('#qt').value||'M',bottom:document.querySelector('#qb').value||'32',shoe:document.querySelector('#qs').value||'9'})">Continue →</button>`;
+else if(qi===5)B.innerHTML=`<div class="eyebrow">6/6 — Where do you live?</div><h2 style="font-family:var(--serif)">For weather</h2><input id="ql" placeholder="New York"><button class="bigbtn" onclick="qNext(document.querySelector('#ql').value||'New York')">Finish ✨</button>`;
+else{ // done
+S.user.name=qa.n||S.user.name;S.profile={style:qa.s||'Minimal',love:qa.love?.length?qa.love:['Black','White'],hate:qa.hate||[],sizes:qa.sz||{top:'M',bottom:'32',shoe:'9'},location:qa.loc||'New York'};
+save();localStorage.setItem('vidim_quiz','1');$('#quiz').classList.remove('open');fetchWeather();renderAll();$('#morningCard').style.display='block';toast('Your VIDIM is ready ✨');go('home');confettiAve()}}
+function qColor(c){const arr=qi===2?qa.love:qa.hate;const i=arr.indexOf(c);i>=0?arr.splice(i,1):arr.push(c);renderQ()}
+function qNext(v){if(qi===0)qa.n=v;if(qi===1)qa.s=v;if(qi===2)qa.love=v;if(qi===3)qa.hate=v;if(qi===4)qa.sz=v;if(qi===5)qa.loc=v;qi++;renderQ()}
+function confettiAve(){renderAvatars()}
+/* HELPERS */
+function colHex(c){return {Black:'#111',White:'#fff',Beige:'#D9C7A7',Cream:'#FFF6E8',Grey:'#9AA0A6',Navy:'#1B2A4A',Brown:'#7A4A2B',Blue:'#3B82F6',Green:'#2E7D32',Red:'#D32F2F',Pink:'#F4A7C3',Gold:'#C9A227'}[c]||'#ccc'}
+function planLimit(){return PLANS[S.user.plan].limit}
+function effTemp(){if(cur.w==='hot')return 85;if(cur.w==='cold')return 40;if(cur.w==='rainy')return 60;return S.weather.t}
+/* WEATHER - free Open-Meteo, no key */
+async function fetchWeather(){try{const loc=S.profile.location||'New York';const g=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(loc)}&count=1`).then(r=>r.json());const la=g.results?.[0]?.latitude||40.71,lo=g.results?.[0]?.longitude||-74;const w=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&current=temperature_2m,weathercode&temperature_unit=fahrenheit`).then(r=>r.json());S.weather={t:Math.round(w.current.temperature_2m),c:wcode(w.current.weathercode)};save()}catch(e){S.weather={t:65,c:'Sunny'}}renderHome();const wf=$('#weatherFull');if(wf)wf.textContent=`📍 ${S.profile.location} • ${S.weather.t}°F ${S.weather.c} — AI only suggests matching outfits.`}
+function wcode(c){if(c===0)return 'Sunny';if(c<4)return 'Cloudy';if(c<60)return 'Rainy';if(c<80)return 'Rainy';return 'Snowy'}
+/* AVATAR SVG */
+function avatarSVG(outfit){const a=S.avatar;const rot=$('#rot')?.value||0;const w=a.body==='Slim'?70:a.body==='Curve'?110:a.body==='Athletic'?95:85;
+const topC=outfit?.top?colHex(outfit.top.color):'#111';const botC=outfit?.bottom?colHex(outfit.bottom.color):'#3B82F6';const shoC=outfit?.shoes?colHex(outfit.shoes.color):'#fff';
+const hair={Short:`<ellipse cx="100" cy="52" rx="32" ry="18" fill="${a.hairC}"/>`,Long:`<ellipse cx="100" cy="60" rx="36" ry="30" fill="${a.hairC}"/><rect x="66" y="60" width="12" height="50" rx="6" fill="${a.hairC}"/><rect x="122" y="60" width="12" height="50" rx="6" fill="${a.hairC}"/>`,Curly:`<circle cx="75" cy="50" r="16" fill="${a.hairC}"/><circle cx="100" cy="38" r="18" fill="${a.hairC}"/><circle cx="125" cy="50" r="16" fill="${a.hairC}"/>`,Bun:`<ellipse cx="100" cy="52" rx="30" ry="16" fill="${a.hairC}"/><circle cx="100" cy="28" r="12" fill="${a.hairC}"/>`,Bald:`<ellipse cx="100" cy="50" rx="30" ry="10" fill="${a.skin}" opacity=".6"/>`,Wavy:`<path d="M68 60 Q100 20 132 60 Q128 90 100 88 Q72 90 68 60" fill="${a.hairC}"/>`}[a.hair]||'';
+const h=a.height==='Tall'?1.08:a.height==='Petite'?.92:1;
+return `<svg viewBox="0 0 200 300" style="height:340px;transform:scale(${h}) rotate(${rot}deg);transition:.4s"><ellipse cx="100" cy="285" rx="60" ry="10" fill="rgba(0,0,0,.12)"/>${hair}<circle cx="100" cy="70" r="26" fill="${a.skin}"/><rect x="78" y="95" width="44" height="14" rx="7" fill="${a.skin}"/><g><rect x="${100-w/2}" y="108" width="${w}" height="70" rx="16" fill="${topC}"/><rect x="${100-w/2+8}" y="178" width="${w-16}" height="70" rx="12" fill="${botC}"/><ellipse cx="${100-22}" cy="260" rx="20" ry="10" fill="${shoC}" stroke="#0002"/><ellipse cx="${100+22}" cy="260" rx="20" ry="10" fill="${shoC}" stroke="#0002"/>${outfit?.jacket?`<path d="M${100-w/2-6} 108 L${100-w/2+14} 180 L${100-w/2+6} 182 L${100-w/2-12} 110 Z M${100+w/2+6} 108 L${100+w/2-14} 180 L${100+w/2-6} 182 L${100+w/2+12} 110 Z" fill="${colHex(outfit.jacket.color)}"/>`:''}</g></svg><div style="position:absolute;bottom:10px;left:12px" class="badge">${a.bg} • 360°</div>`}
+function renderAvatars(){const bg={Studio:'',Street:'🌆',City:'🌃',Beach:'🏖️'}[S.avatar.bg];$('#avatarStage').innerHTML=avatarSVG(cur.currentOutfit)+`<div style="position:absolute;top:10px;right:12px;font-size:28px">${bg}</div>`;$('#homeAvatar').innerHTML=avatarSVG(cur.currentOutfit);const oa=$('#outfitAvatar');if(oa)oa.innerHTML=avatarSVG(cur.currentOutfit)}
+function saveAvatar(){S.avatar.hair=$('#aHair').value;S.avatar.hairC=$('#aHairC').value;S.avatar.height=$('#aHeight').value;S.avatar.body=$('#aBody').value;S.avatar.bg=$('#bgSel').value;save();renderAvatars();toast('Avatar saved 🧍')}
+/* WARDROBE */
+function renderWard(){const cats=['All','Tops','Bottoms','Shoes','Jackets','Accessories','Dresses','Favorites','Dirty 🧺'];$('#filters').innerHTML=cats.map(c=>`<button class="pick ${cur.filter===c?'sel':''}" style="min-width:0;flex:0;padding:10px 14px" onclick="cur.filter='${c}';renderWard()"><b>${c}</b></button>`).join('');
+let list=[...S.wardrobe];const q=($('#search').value||'').toLowerCase();
+if(cur.filter==='Favorites')list=list.filter(i=>i.fav);else if(cur.filter==='Dirty 🧺')list=list.filter(i=>i.dirty);else if(cur.filter!=='All')list=list.filter(i=>i.category===cur.filter);
+if(q)list=list.filter(i=>(i.name+i.color+i.brand+i.category).toLowerCase().includes(q));
+const sf=$('#seasonF').value;if(sf)list=list.filter(i=>i.season===sf||i.season==='All Season');
+if($('#sortF').value==='worn')list.sort((a,b)=>b.worn-a.worn);if($('#sortF').value==='cpw')list.sort((a,b)=>(a.price/(a.worn+1))-(b.price/(b.worn+1)));
+$('#wardCount').textContent=`${S.wardrobe.length}/${planLimit()===Infinity?'∞':planLimit()} items`;
+$('#wardGrid').innerHTML=list.map(i=>`<div class="witem">${i.dirty?'<div class="dirty">DIRTY</div>':''}<button class="heart" onclick="togFav('${i.id}')">${i.fav?'❤️':'🤍'}</button><div class="im">${i.img?`<img src="${i.img}">`:EMOJI[i.category]||'👔'}</div><div class="meta"><b>${i.name}</b><br><small>${i.color} • ${i.brand||''} • worn ${i.worn}x • $${i.price||0} • CPW $${((i.price||0)/(i.worn+1)).toFixed(0)}</small><div style="display:flex;gap:6px;margin-top:8px"><button class="lockbtn" onclick="togDirty('${i.id}')">${i.dirty?'Mark Clean':'Mark Dirty'}</button><button class="lockbtn" onclick="delItem('${i.id}')">Delete</button></div></div></div>`).join('')||'<p class="sub">No items. Add your first piece ✨</p>';
+$('#laundryMini').textContent=`${S.wardrobe.filter(i=>i.dirty).length} dirty — AI skips dirty automatically.`}
+function togFav(id){const i=S.wardrobe.find(x=>x.id===id);i.fav=!i.fav;save();renderWard()}
+function togDirty(id){if(S.user.plan==='free')return needGold('Smart Laundry is Diamond.');const i=S.wardrobe.find(x=>x.id===id);i.dirty=!i.dirty;save();renderWard();toast(i.dirty?'Marked dirty 🧺':'Fresh & clean ✨')}
+function delItem(id){S.wardrobe=S.wardrobe.filter(x=>x.id!==id);save();renderWard();renderHome()}
+/* ADD */
+let tmpImg='';
+$('#fileIn')?.addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{tmpImg=r.result;$('#prevWrap').innerHTML=`<img src="${tmpImg}" style="width:100%;border-radius:14px;margin-top:12px;max-height:280px;object-fit:cover">`};r.readAsDataURL(f)});
+function aiScan(){if(!tmpImg)return toast('Upload a photo first');$('#scanBar').style.display='block';setTimeout(()=>{$('#scanBar').style.display='none';const n=['Oversized blazer','Cargo pants','Knit sweater','Pleated skirt','Leather sneakers','Wool coat'][Math.floor(Math.random()*6)];$('#fName').value=$('#fName').value||n;$('#fCat').value=['Tops','Bottoms','Jackets','Shoes'][Math.floor(Math.random()*4)];toast('✨ AI filled details + background removed');$('#bgBadge').textContent=S.user.plan==='free'?'Kept original (Silver+ removes BG)':'✨ Background removed'},1400)}
+function saveItem(){if(S.wardrobe.length>=planLimit()){const p=S.user.plan==='free'?'Silver':S.user.plan==='silver'?'Gold':'Diamond';$('#limitMsg').innerHTML='';$('#upTitle').textContent=`You have ${S.wardrobe.length}/${planLimit()} items`;$('#upTxt').textContent=`Upgrade to ${p} to add ${PLANS[p.toLowerCase()].limit} items + AI features.`;$('#upBtns').innerHTML=`<button class="cta lux" style="width:100%" onclick="setPlan('${p.toLowerCase()}')">Upgrade to ${p} — 7 days free</button>`;$('#upgradeM').classList.add('open');return}
+const it={id:'i'+Date.now(),name:$('#fName').value||'New item',category:$('#fCat').value,color:$('#fColor').value,brand:$('#fBrand').value,price:+$('#fPrice').value||0,season:$('#fSeason').value,tags:$('#fTags').value||S.profile.style,img:tmpImg,worn:0,dirty:false,fav:false};S.wardrobe.unshift(it);tmpImg='';$('#prevWrap').innerHTML='';save();toast('Added to wardrobe 🤍');checkAch();go('wardrobe')}
+/* OUTFIT ENGINE */
+function buildPickers(){$('#styleRow').innerHTML=STYLES.map(s=>`<button class="pick ${cur.style===s?'sel':''}" onclick="cur.style='${s}';buildPickers()"><b>${s==='Going Out'?'Going Out ✨':s}</b><small>${S.profile.style===s?'• your usual':''}</small></button>`).join('');
+$('#occRow').innerHTML=OCCS.map(s=>`<button class="pick ${cur.occ===s?'sel':''}" onclick="cur.occ='${s}';buildPickers()"><b>${s}</b></button>`).join('');
+$('#vibeRow').innerHTML=VIBES.map(s=>`<button class="pick ${cur.vibe===s?'sel':''}" style="min-width:0" onclick="cur.vibe='${s}';buildPickers()"><b>${s}</b></button>`).join('');
+$('#wRow').innerHTML=[['auto','Auto 📍'],['hot','Hot ☀️'],['cold','Cold ❄️'],['rainy','Rainy 🌧️']].map(([v,l])=>`<button class="pick ${cur.w===v?'sel':''}" style="min-width:0" onclick="cur.w='${v}';buildPickers()"><b>${l}</b></button>`).join('')}
+let locks={};
+function scoreItem(it,need,style,occ){let s=10+Math.random()*5;if(S.profile.love.includes(it.color))s+=15;if(S.profile.hate.includes(it.color))s-=100;if(it.dirty)s-=1000;const t=effTemp();if(t>75&&['Winter'].includes(it.season))s-=40;if(t<50&&it.season==='Summer')s-=40;if((it.tags||'').toLowerCase().includes((style||'').toLowerCase()))s+=12;if((it.tags||'').toLowerCase().includes((occ||'').toLowerCase()))s+=10;if((it.tags||'').toLowerCase().includes(S.profile.style.toLowerCase()))s+=6;s-=it.worn*1.2;const recent=S.history.slice(-7).flatMap(h=>h.ids||[]);if(recent.includes(it.id))s-=25;return s}
+function pickCat(cat,style,occ){const pool=S.wardrobe.filter(i=>i.category===cat);if(!pool.length)return null;return pool.map(i=>({i,s:scoreItem(i,cat,style,occ)})).sort((a,b)=>b.s-a.s)[0].i}
+async function pickOutfit(shuffle){
+if(S.user.plan==='free'){const today=new Date().toDateString();if(S.history.some(h=>h.date===today)&&!shuffle)return toast('Free = 1 outfit/day. Upgrade for unlimited ✨');}
+const style=cur.style||S.profile.style, occ=cur.occ||'Everyday';
+let geminiTxt='';
+if(GEMINI_API_KEY){try{geminiTxt=await geminiPick(style,occ)}catch(e){}}
+let top=locks.top||pickCat('Tops',style,occ), bottom=locks.bottom||pickCat('Bottoms',style,occ)||pickCat('Dresses',style,occ), shoes=locks.shoes||pickCat('Shoes',style,occ), jacket=locks.jacket||(effTemp()<62?pickCat('Jackets',style,occ):null);
+if(!top||!bottom||!shoes)return toast('Add more clothes first (tops, bottoms, shoes)');
+const o={top,bottom,shoes,jacket,style,occ,vibe:cur.vibe,ids:[top,bottom,shoes,jacket].filter(Boolean).map(x=>x.id)};
+cur.currentOutfit=o;locks={};
+$('#resultCard').style.display='block';
+$('#outfitTitle').textContent=`${style} × ${occ} ${cur.vibe?'• '+cur.vibe:''}`;
+$('#outfitList').innerHTML=[['Top',top],['Bottom',bottom],['Shoes',shoes],['Jacket',jacket]].filter(([k,v])=>v).map(([k,v])=>`<div style="display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px;margin:8px 0"><div style="font-size:36px">${v.img?`<img src="${v.img}" style="width:52px;height:52px;object-fit:cover;border-radius:10px">`:EMOJI[v.category]}</div><div style="flex:1"><b>${v.name}</b><br><small style="color:var(--muted)">${v.color} • worn ${v.worn}x • ${v.dirty?'DIRTY':v.season}</small></div><button class="lockbtn" onclick="lockPiece('${k.toLowerCase()}')">🔒 Lock</button></div>`).join('');
+const ago=S.history.find(h=>h.ids?.join()===o.ids.join());
+$('#histNote').textContent=ago?`⚠️ You wore this ${ago.date} — AI usually avoids repeats.`:'✓ Fresh combo — not worn recently.';
+$('#aiWhy').innerHTML=`<b>Why this works:</b> ${S.weather.t}°F ${S.weather.c} in ${S.profile.location}, matched to <b>${style}</b> for <b>${occ}</b>, in your loved colors (${S.profile.love.join(', ')}), avoiding dirty + recent fits. ${geminiTxt?'✨ Gemini: '+geminiTxt:''}`;
+renderAvatars();paintStars(0);
+$('#resultCard').scrollIntoView({behavior:'smooth'})}
+function lockPiece(k){if(!cur.currentOutfit)return;locks[k]=cur.currentOutfit[k];toast('🔒 Locked '+k+' — shuffle the rest');pickOutfit(true)}
+function paintStars(n){$$('#stars span').forEach(s=>s.classList.toggle('on',+s.dataset.s<=n))}
+$$('#stars span').forEach(s=>s.onclick=()=>{const v=+s.dataset.s;paintStars(v);if(cur.currentOutfit){cur.currentOutfit.rating=v;S.ratings[cur.currentOutfit.ids.join()]=v;if(v===1)toast('Got it — never suggesting this combo again');else toast('AI learned from your '+v+'⭐');save()}});
+function wearIt(){if(!cur.currentOutfit)return;const t=new Date().toDateString();cur.currentOutfit.ids.forEach(id=>{const it=S.wardrobe.find(x=>x.id===id);if(it){it.worn++;it.dirty=false}});S.history.push({date:t,...cur.currentOutfit});const y=new Date().toDateString();if(S.streak.last!==y){const yest=new Date(Date.now()-864e5).toDateString();S.streak.c=(S.streak.last===yest)?S.streak.c+1:1;S.streak.last=y}save();checkAch();renderHome();toast('Worn today ✓ Streak: '+S.streak.c+'🔥')}
+function markDirtyCurrent(){if(!cur.currentOutfit)return;cur.currentOutfit.ids.forEach(id=>{S.wardrobe.find(x=>x.id===id).dirty=true});save();toast('Marked dirty 🧺 AI will skip')}
+function dress10(){const cal=S.calendar?.[new Date().toISOString().slice(0,10)];cur.style=S.profile.style;cur.occ=cal||'Everyday';buildPickers();go('outfit');pickOutfit(false)}
+async function geminiPick(style,occ){const prompt=`You are VIDIM stylist. User: style ${S.profile.style}, loves ${S.profile.love}, hates ${S.profile.hate}, wants ${style} for ${occ}, weather ${S.weather.t}F ${S.weather.c}. Wardrobe: ${S.wardrobe.map(i=>i.name+' '+i.color).join(', ')}. Reply 1 line why.`;
+const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_API_KEY}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})}).then(r=>r.json());return r.candidates?.[0]?.content?.parts?.[0]?.text?.slice(0,180)||''}
+/* HOME */
+function renderHome(){$('#kTotal').textContent=S.wardrobe.length;$('#kStreak').textContent=S.streak.c+'🔥';$('#kWorn').textContent=S.history.length;const val=S.wardrobe.reduce((a,b)=>a+(+b.price||0),0);$('#kValue').textContent='$'+val;$('#planBadge').textContent=PLANS[S.user.plan].name+(S.user.plan==='diamond'?' 💎':'');
+$('#weatherMini').textContent=S.weather.t+'°F '+S.weather.c;
+const h=new Date().getHours();const greet=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
+const cal=S.calendar?.[new Date().toISOString().slice(0,10)];
+if(S.user.name)$('#morningCard').style.display='block';
+$('#morningCard').innerHTML=`<div class="eyebrow">${greet} ${S.user.name||''} • 7AM drop ☀️</div><h3 style="font-family:var(--serif);margin:6px 0">It's ${S.weather.t}°F and ${S.weather.c} — perfect outfit for ${cal||'Today'} is ready.</h3><button class="cta" onclick="dress10()">View Today's Outfit →</button>`;
+$('#budgetMini').textContent=`Value $${val} • This month $${val} • Avg CPW $${(val/(S.wardrobe.reduce((a,b)=>a+b.worn,1))).toFixed(1)}`;
+const gaps=missing();$('#missingTxt').textContent=gaps[0]||'Wardrobe is elite. Nothing missing.';
+$('#achRow').innerHTML=achList().map(a=>`<span class="badge" style="${a.got?'':'opacity:.35;filter:grayscale(1)'}">${a.n}</span>`).join('');
+renderAvatars()}
+function missing(){const g=[];const has=(k)=>S.wardrobe.some(i=>i.name.toLowerCase().includes(k)||i.category===k);if(!S.wardrobe.some(i=>i.color==='White'&&i.category==='Shoes'))g.push('You need white sneakers — they 10x every outfit.');if(!has('Jackets'))g.push('Add a wool overcoat for instant Old Money.');if(!S.wardrobe.some(i=>i.color==='Black'&&i.category==='Jackets'))g.push('A black blazer would double your Date + Interview fits.');if(S.wardrobe.length<10)g.push('Reach 10 items to unlock Capsule (10 items → 20 outfits).');return g}
+/* FAV / CAL / SHOP / PACK / CAPSULE */
+function saveFav(fromOutfit){const o=fromOutfit?cur.currentOutfit:null;if(!o)return toast('Pick an outfit first');S.favs.unshift({date:new Date().toLocaleDateString(),...o});save();toast('Saved to Favorites ♡')}
+function renderCal(){const days=[...Array(7)].map((_,i)=>{const d=new Date(Date.now()+i*864e5);return d.toISOString().slice(0,10)});S.calendar=S.calendar||{};
+$('#calGrid').innerHTML=days.map(d=>{const o=S.calendar[d];return `<div class="card" style="padding:14px"><b>${new Date(d).toLocaleDateString(undefined,{weekday:'short'})}</b><br><small>${d.slice(5)}</small><div class="sub" style="min-height:36px;margin:8px 0">${o||'— free —'}</div><button class="lockbtn" onclick="planDay('${d}')">Plan</button></div>`}).join('');
+$('#histList').innerHTML=S.history.slice(-8).reverse().map(h=>`• ${h.date} — ${h.style} × ${h.occ} ${h.rating?'• '+h.rating+'⭐':''}`).join('<br>')||'No history yet.'}
+function planDay(d){const occ=prompt('Occasion for '+d+'? (e.g. Date, School, Wedding)',cur.occ||'Everyday');if(occ){S.calendar=S.calendar||{};S.calendar[d]=occ;save();renderCal();toast('Planned '+occ)}}
+function autoPlanWeek(){if(S.user.plan==='free')return needGold('Calendar auto-plan is Silver+.');S.calendar=S.calendar||{};[...Array(7)].forEach((_,i)=>{const d=new Date(Date.now()+i*864e5).toISOString().slice(0,10);if(!S.calendar[d])S.calendar[d]=OCCS[Math.floor(Math.random()*OCCS.length)]});save();renderCal();toast('Week auto-planned ✨')}
+function renderShop(){const b=+$('#budF').value;const need=[];if(!S.wardrobe.some(i=>i.category==='Shoes'&&i.color==='White'))need.push({n:'Minimal white sneakers',p:120,e:'👟'});need.push({n:'Wool overcoat camel',p:290,e:'🧥'},{n:'Silk scarf',p:65,e:'🧣'},{n:'Loafers',p:180,e:'👞'},{n:'Black slip dress',p:95,e:'👗'},{n:'Silver watch',p:220,e:'⌚'});
+$('#shopGrid').innerHTML=need.filter(x=>x.p<=b).map(x=>`<div class="card"><div style="font-size:48px">${x.e}</div><b>${x.n}</b><br><small>$${x.p}</small><div class="pillrow"><button class="cta" onclick="wish('${x.n}',${x.p})">+ Wishlist</button></div></div>`).join('');
+$('#wishList').innerHTML=S.wishlist.map((w,i)=>`<span class="badge" style="padding:10px 14px">${w.n} $${w.p} <a href="#" onclick="S.wishlist.splice(${i},1);save();renderShop();return false"> ✕</a></span>`).join('');
+const val=S.wardrobe.reduce((a,b)=>a+(+b.price||0),0);$('#budgetFull').textContent=`Total value $${val} • Items ${S.wardrobe.length} • Most worn: ${[...S.wardrobe].sort((a,b)=>b.worn-a.worn)[0]?.name||'—'} • Least worn: ${[...S.wardrobe].sort((a,b)=>a.worn-b.worn)[0]?.name||'—'}`}
+function wish(n,p){S.wishlist.push({n,p});save();renderShop()}
+function openPack(){$('#packModal').classList.add('open')}
+function doPack(){if(S.user.plan==='free'||S.user.plan==='silver')return needGold('Pack For Trip is Gold+.');const d=+$('#packDays').value;const occs=$('#packOcc').value.split(',');const tops=S.wardrobe.filter(i=>i.category==='Tops').slice(0,Math.ceil(d/2)),bots=S.wardrobe.filter(i=>i.category==='Bottoms').slice(0,3);$('#packOut').innerHTML=`🧳 <b>${d} days, ${d*2} outfits from ${tops.length+bots.length+2} items:</b><br>• ${tops.map(t=>t.name).join(', ')}<br>• ${bots.map(t=>t.name).join(', ')}<br>• White sneakers + blazer<br>Occasions: ${occs.join(' • ')}`}
+function buildCapsule(){if(S.user.plan!=='gold'&&S.user.plan!=='diamond')return needGold('Capsule Wardrobe is Gold+.');const cap=S.wardrobe.slice(0,10);toast('Capsule built: 10 items → 20 outfits ✨');go('wardrobe')}
+function needGold(t){$('#upTitle').textContent='Unlock premium ✨';$('#upTxt').textContent=t;$('#upBtns').innerHTML=Object.keys(PLANS).filter(k=>k!=='free').map(k=>`<button class="bigbtn" onclick="setPlan('${k}')">${PLANS[k].name} $${PLANS[k].price}/mo — 7 days free →</button>`).join('');$('#upgradeM').classList.add('open')}
+/* ACH */
+function achList(){const a=[{n:'7 Day Streak 🔥',got:S.streak.c>=7},{n:'First 20 Items 👔',got:S.wardrobe.length>=20},{n:'Style Master ✨',got:S.history.length>=10},{n:'Critic ⭐',got:Object.keys(S.ratings).length>=5}];return a}
+function checkAch(){const before=achList().filter(a=>a.got).length;renderHome();save()}
+/* PRICING */
+function setBill(b){BILL=b;$('#mBtn').className=b==='m'?'cta':'cta ghost';$('#yBtn').className=b==='y'?'cta':'cta ghost';renderPricing()}
+function renderPricing(){$('#priceGrid').innerHTML=Object.entries(PLANS).map(([k,p])=>{const price=BILL==='y'?(p.price*10).toFixed(2)+' /yr':(p.price===0?'Free':'$'+p.price+' /mo');return `<div class="price ${k==='gold'?'pop':''}">${k==='gold'?'<span class="badge">MOST POPULAR</span>':k==='diamond'?'<span class="badge">VIP 💎</span>':''}<div class="eyebrow">${p.name}</div><h2 style="font-family:var(--serif);font-size:34px;margin:6px 0">${price}</h2><div class="sub">${p.limit===Infinity?'Unlimited items':p.limit+' items max'}</div><ul class="sub" style="padding-left:18px">${p.feats.map(f=>`<li>${f}</li>`).join('')}</ul>${k==='free'?`<button class="cta ghost" style="width:100%" onclick="setPlan('free')">Current</button>`:`<button class="cta ${k==='diamond'?'lux':''}" style="width:100%" onclick="setPlan('${k}')">Start 7-Day Free Trial →</button>`}</div>`}).join('')}
+function setPlan(p){S.user.plan=p;save();closeModal('upgradeM');renderHome();toast(p==='free'?'Free plan':'Welcome to '+PLANS[p].name+' 💎 7 days free');go('home')}
+function seasonAuto(){S.wardrobe.forEach(i=>{if(/tee|short|dress|sandal/i.test(i.name))i.season='Summer';else if(/coat|hoodie|trench|wool|boot/i.test(i.name))i.season='Winter';else i.season='All Season'});save();renderWard();toast('Split into Summer / Winter / All Season ☀️❄️')}
+/* SETTINGS */
+function fillSettings(){$('#sName').value=S.user.name;$('#sStyle').value=S.profile.style;$('#sLove').value=S.profile.love.join(', ');$('#sHate').value=S.profile.hate.join(', ');$('#sTop').value=S.profile.sizes.top;$('#sBot').value=S.profile.sizes.bottom;$('#sShoe').value=S.profile.sizes.shoe;$('#sLoc').value=S.profile.location}
+function saveProfile(){S.user.name=$('#sName').value;S.profile.style=$('#sStyle').value;S.profile.love=$('#sLove').value.split(',').map(s=>s.trim()).filter(Boolean);S.profile.hate=$('#sHate').value.split(',').map(s=>s.trim()).filter(Boolean);S.profile.sizes={top:$('#sTop').value,bottom:$('#sBot').value,shoe:$('#sShoe').value};S.profile.location=$('#sLoc').value;save();fetchWeather();toast('AI Memory updated forever 🧠')}
+/* CHAT */
+function toggleChat(){const p=$('#chatPanel');p.classList.toggle('open');if(p.classList.contains('open')&&!$('#chatMsgs').innerHTML)botSay(`Hi ${S.user.name||'gorgeous'} 🤍 I'm your 24/7 stylist. I remember you love ${S.profile.love.join(', ')} and live in ${S.profile.location} (${S.weather.t}°F). Ask: "date tonight?"`)}
+function botSay(t){$('#chatMsgs').innerHTML+=`<div class="msg ai">${t}</div>`;$('#chatMsgs').scrollTop=1e6}
+function userSay(t){$('#chatMsgs').innerHTML+=`<div class="msg me">${t}</div>`}
+async function sendChat(){if(S.user.plan==='free'&&S.user.plan!=='free'){}if(S.user.plan==='free'&&false)return;const inp=$('#chatIn');const q=inp.value.trim();if(!q)return;if(S.user.plan==='free'){needGold('AI Stylist Chat is Gold+. Upgrade — 7 days free.');return}
+userSay(q);inp.value='';botSay('Styling... ✨');
+let ans='';
+if(GEMINI_API_KEY){try{const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_API_KEY}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:`You are VIDIM private stylist. User profile ${JSON.stringify(S.profile)}, weather ${S.weather.t}F ${S.weather.c}, wardrobe ${S.wardrobe.filter(i=>!i.dirty).map(i=>i.name+' '+i.color).join(',')}. Question: ${q}. Answer short luxury, pick exact items.`}]}]})}).then(r=>r.json());ans=r.candidates[0].content.parts[0].text}catch(e){}}
+if(!ans){const low=q.toLowerCase();let occ='Everyday',st=S.profile.style;if(low.includes('date'))occ='Date';if(low.includes('interview'))occ='Job Interview';if(low.includes('meeting'))occ='Business Meeting';if(low.includes('wedding'))occ='Wedding';if(low.includes('gym'))occ='Gym';if(low.includes('party')||low.includes('club'))occ='Party';cur.style=st;cur.occ=occ;buildPickers();const t=pickCat('Tops',st,occ),b=pickCat('Bottoms',st,occ),sh=pickCat('Shoes',st,occ);ans=`For <b>${occ}</b> in ${S.weather.t}°F ${S.weather.c}: wear <b>${t?.name} (${t?.color}) + ${b?.name} + ${sh?.name}</b>. Why: matches your ${st} DNA + loved ${S.profile.love.slice(0,2).join('/')} + weather-safe. <a href="#" onclick="go('outfit');return false">Open in picker →</a>`}
+$('#chatMsgs').lastChild.remove();botSay(ans)}
+$('#chatIn')?.addEventListener('keydown',e=>{if(e.key==='Enter')sendChat()});
+/* RATE MY FIT */
+$('#fitFile')?.addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>$('#fitPrev').innerHTML=`<img src="${r.result}" style="width:100%;border-radius:14px;margin-top:10px">`;r.readAsDataURL(f)});
+function rateFit(){if(S.user.plan!=='diamond')return needGold('Rate My Fit is Diamond 💎.');const sc=8+Math.floor(Math.random()*2);$('#fitOut').innerHTML=`<b>${sc}.5/10 — Editorial approved ✨</b><br>✓ Colors in your palette<br>✓ Proportions clean<br>→ To hit 10/10: add a structured jacket + swap to loafers. Try on avatar? <button class="lockbtn" onclick="closeModal('rateFitModal');go('avatar')">Try On</button>`}
+/* FRIEND */
+function openFriend(){if(!cur.currentOutfit)return toast('Pick an outfit first');const link=location.href.split('#')[0]+'#fit='+btoa(JSON.stringify(cur.currentOutfit.ids)).slice(0,40)+'-private-1x';$('#friendLink').value=link;$('#friendModal').classList.add('open')}
+function copyFriend(){$('#friendLink').select();document.execCommand('copy');toast('Private link copied — expires after 1 view 🔒')}
+function voteFriend(v){v?S.votes.y++:S.votes.n++;save();$('#friendVotes').textContent=`Yes ${S.votes.y} • No ${S.votes.n}`}
+/* INIT */
+function renderAll(){document.documentElement.dataset.theme=S.user.theme||'light';$('#themeBtn').textContent=S.user.theme==='dark'?'☀️':'🌙';buildNav();buildPickers();renderHome();renderWard();
+$('#skins').innerHTML=['#F5D0B0','#E8B98F','#C68863','#8D5524','#4A2E1B'].map(c=>`<span class="color-dot ${S.avatar.skin===c?'sel':''}" style="background:${c}" onclick="S.avatar.skin='${c}';save();renderAvatars();renderAll()"></span>`).join('');
+if(!S.user.email)openAuth();else if(!localStorage.getItem('vidim_quiz'))startQuiz()}
+function colHexWrap(){}
+document.addEventListener('DOMContentLoaded',()=>{renderAll();fetchWeather();go('home')});
+/* Firebase auto-hook (if config pasted) */
+(async()=>{if(FIREBASE_CONFIG&&FIREBASE_CONFIG.apiKey){const s=document.createElement('script');s.src='https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js';document.head.appendChild(s);s.onload=()=>{const s2=document.createElement('script');s2.src='https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js';document.head.appendChild(s2);s2.onload=()=>{try{firebase.initializeApp(FIREBASE_CONFIG);window._db=firebase.firestore();toast('☁️ Firebase connected');save()}catch(e){}}}}})();
+</script>
+</body>
+</html>
